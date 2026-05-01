@@ -3,7 +3,7 @@ import logo from "@/public/assets/logo.png"
 import resumePreview from "@/public/assets/resume-preview.jpg"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
-import { ArrowRight, Users, FileText, Star, Zap, Check, Sparkles } from "lucide-react"
+import { ArrowRight, Check, Shield, Zap, FileText, Users, Award, ChevronRight } from "lucide-react"
 import TestimonialsCarousel from "@/components/TestimonialsCarousel"
 import Navbar from "@/components/Navbar"
 
@@ -13,172 +13,222 @@ export default function Home() {
       <Navbar />
       <main className="min-h-screen bg-background">
         {/* Hero Section */}
-        <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-          {/* Subtle background pattern */}
-          <div className="absolute inset-0 opacity-[0.03]">
-            <div className="absolute inset-0" style={{
-              backgroundImage: `radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0)`,
-              backgroundSize: '40px 40px'
-            }} />
-          </div>
-
+        <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden">
+          {/* Background gradient */}
+          <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-transparent to-transparent" />
+          
           <div className="container mx-auto px-4 md:px-8 lg:px-12 max-w-7xl relative">
-            <div className="text-center max-w-5xl mx-auto">
-              {/* Badge */}
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-card mb-8">
-                <Sparkles className="w-4 h-4 text-accent" />
-                <span className="text-sm font-medium text-muted-foreground">AI-Powered Resume Builder</span>
-              </div>
-
-              {/* Main heading with elegant typography */}
-              <h1 className="font-display text-5xl md:text-7xl lg:text-8xl font-medium tracking-tight leading-[1.1] mb-8 text-balance">
-                Craft resumes that
-                <br />
-                <span className="italic">open doors</span>
-              </h1>
-
-              {/* Subheading */}
-              <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-12">
-                Transform your career story into a compelling narrative with our AI-powered platform. Professional, ATS-optimized, and uniquely yours.
-              </p>
-
-              {/* CTA Buttons */}
-              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <Button asChild size="lg" className="bg-foreground hover:bg-foreground/90 text-background px-8 py-6 text-lg rounded-full">
-                  <Link href="/resumes" className="flex items-center gap-2">
-                    Start Creating
-                    <ArrowRight className="w-5 h-5" />
-                  </Link>
-                </Button>
-                <Button asChild variant="ghost" size="lg" className="px-8 py-6 text-lg rounded-full text-muted-foreground hover:text-foreground">
-                  <Link href="#pricing">
-                    View Pricing
-                  </Link>
-                </Button>
-              </div>
-            </div>
-
-            {/* Hero Image */}
-            <div className="mt-20 relative max-w-4xl mx-auto">
-              <div className="absolute -inset-4 bg-gradient-to-r from-accent/20 via-transparent to-accent/20 rounded-3xl blur-3xl opacity-50" />
-              <div className="relative bg-card border border-border rounded-2xl overflow-hidden shadow-2xl">
-                <div className="flex items-center gap-2 px-4 py-3 border-b border-border bg-muted/50">
-                  <div className="flex gap-1.5">
-                    <div className="w-3 h-3 rounded-full bg-red-400" />
-                    <div className="w-3 h-3 rounded-full bg-yellow-400" />
-                    <div className="w-3 h-3 rounded-full bg-green-400" />
-                  </div>
-                  <span className="text-xs text-muted-foreground ml-2">resume-preview.pdf</span>
+            <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+              {/* Left Content */}
+              <div>
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6">
+                  <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                  <span className="text-sm font-medium text-primary">AI-Powered Platform</span>
                 </div>
-                <Image
-                  src={resumePreview || "/placeholder.svg"}
-                  alt="Professional Resume Preview"
-                  width={900}
-                  height={600}
-                  className="w-full"
-                />
+
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] mb-6 text-foreground">
+                  Build Your Career with{" "}
+                  <span className="text-primary">Professional Resumes</span>
+                </h1>
+
+                <p className="text-lg text-muted-foreground leading-relaxed mb-8 max-w-lg">
+                  Create ATS-optimized resumes in minutes with our intelligent AI assistant. Trusted by professionals at leading companies worldwide.
+                </p>
+
+                <div className="flex flex-col sm:flex-row gap-4 mb-10">
+                  <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 h-12 text-base">
+                    <Link href="/resumes" className="flex items-center gap-2">
+                      Start Building Free
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </Button>
+                  <Button asChild variant="outline" size="lg" className="h-12 text-base">
+                    <Link href="#features">
+                      Learn More
+                    </Link>
+                  </Button>
+                </div>
+
+                {/* Trust indicators */}
+                <div className="flex items-center gap-6 text-sm text-muted-foreground">
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-primary" />
+                    <span>No credit card required</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-primary" />
+                    <span>ATS-optimized</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Content - Resume Preview */}
+              <div className="relative">
+                <div className="absolute -inset-4 bg-gradient-to-r from-primary/20 to-primary/5 rounded-3xl blur-2xl" />
+                <div className="relative bg-card border border-border rounded-2xl overflow-hidden shadow-xl">
+                  <div className="flex items-center gap-2 px-4 py-3 border-b border-border bg-muted/50">
+                    <div className="flex gap-1.5">
+                      <div className="w-3 h-3 rounded-full bg-destructive/60" />
+                      <div className="w-3 h-3 rounded-full bg-yellow-500/60" />
+                      <div className="w-3 h-3 rounded-full bg-primary/60" />
+                    </div>
+                    <span className="text-xs text-muted-foreground ml-2">my-resume.pdf</span>
+                  </div>
+                  <Image
+                    src={resumePreview}
+                    alt="Professional Resume Preview"
+                    width={600}
+                    height={400}
+                    className="w-full"
+                    priority
+                  />
+                </div>
               </div>
             </div>
           </div>
+        </section>
 
-          {/* Scroll indicator */}
-          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-muted-foreground">
-            <span className="text-xs uppercase tracking-widest">Scroll</span>
-            <div className="w-px h-8 bg-border" />
+        {/* Logos / Trust Bar */}
+        <section className="py-12 border-y border-border bg-muted/30">
+          <div className="container mx-auto px-4 md:px-8 lg:px-12 max-w-7xl">
+            <p className="text-center text-sm text-muted-foreground mb-8">Trusted by professionals from leading companies</p>
+            <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
+              <div className="text-xl font-bold text-muted-foreground/50">Google</div>
+              <div className="text-xl font-bold text-muted-foreground/50">Microsoft</div>
+              <div className="text-xl font-bold text-muted-foreground/50">Amazon</div>
+              <div className="text-xl font-bold text-muted-foreground/50">Meta</div>
+              <div className="text-xl font-bold text-muted-foreground/50">Apple</div>
+            </div>
           </div>
         </section>
 
         {/* Stats Section */}
-        <section id="stats" className="py-24 border-y border-border">
+        <section className="py-20">
           <div className="container mx-auto px-4 md:px-8 lg:px-12 max-w-7xl">
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
-              <div className="text-center">
-                <div className="text-4xl md:text-5xl font-display font-medium text-foreground mb-2">397</div>
-                <div className="text-sm uppercase tracking-widest text-muted-foreground">Active Users</div>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+              <div className="text-center p-6">
+                <div className="text-4xl md:text-5xl font-bold text-primary mb-2">397+</div>
+                <div className="text-sm text-muted-foreground">Active Users</div>
               </div>
-              <div className="text-center">
-                <div className="text-4xl md:text-5xl font-display font-medium text-foreground mb-2">906</div>
-                <div className="text-sm uppercase tracking-widest text-muted-foreground">Resumes Created</div>
+              <div className="text-center p-6">
+                <div className="text-4xl md:text-5xl font-bold text-primary mb-2">906+</div>
+                <div className="text-sm text-muted-foreground">Resumes Created</div>
               </div>
-              <div className="text-center">
-                <div className="text-4xl md:text-5xl font-display font-medium text-foreground mb-2">4.85</div>
-                <div className="text-sm uppercase tracking-widest text-muted-foreground">User Rating</div>
+              <div className="text-center p-6">
+                <div className="text-4xl md:text-5xl font-bold text-primary mb-2">4.9</div>
+                <div className="text-sm text-muted-foreground">User Rating</div>
               </div>
-              <div className="text-center">
-                <div className="text-4xl md:text-5xl font-display font-medium text-foreground mb-2">89%</div>
-                <div className="text-sm uppercase tracking-widest text-muted-foreground">Success Rate</div>
+              <div className="text-center p-6">
+                <div className="text-4xl md:text-5xl font-bold text-primary mb-2">89%</div>
+                <div className="text-sm text-muted-foreground">Interview Success</div>
               </div>
             </div>
           </div>
         </section>
 
         {/* Features Section */}
-        <section id="features" className="py-32">
+        <section id="features" className="py-20 bg-muted/30">
           <div className="container mx-auto px-4 md:px-8 lg:px-12 max-w-7xl">
-            <div className="grid lg:grid-cols-2 gap-16 items-center mb-32">
-              <div>
-                <span className="text-sm uppercase tracking-widest text-accent font-medium mb-4 block">Why Choose Us</span>
-                <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-medium leading-tight mb-6">
-                  Intelligence meets elegance
-                </h2>
-                <p className="text-lg text-muted-foreground leading-relaxed">
-                  Our AI-powered platform combines cutting-edge technology with sophisticated design principles to create resumes that stand out.
-                </p>
-              </div>
-              <div className="relative">
-                <Image
-                  src={logo || "/placeholder.svg"}
-                  alt="AICVBuilder"
-                  width={300}
-                  height={300}
-                  className="mx-auto opacity-90"
-                />
-              </div>
+            <div className="text-center mb-16">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
+                Features
+              </span>
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">
+                Everything You Need to Succeed
+              </h2>
+              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                Our platform combines AI technology with professional design to help you create winning resumes.
+              </p>
             </div>
 
-            {/* Feature Cards */}
-            <div className="grid md:grid-cols-3 gap-px bg-border rounded-2xl overflow-hidden">
-              <div className="bg-card p-10 hover:bg-muted/50 transition-colors">
-                <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center mb-6">
-                  <Zap className="w-6 h-6 text-accent" />
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {/* Feature 1 */}
+              <div className="bg-card border border-border rounded-xl p-8 hover:shadow-lg hover:border-primary/30 transition-all">
+                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
+                  <Zap className="w-6 h-6 text-primary" />
                 </div>
-                <h3 className="text-xl font-medium mb-3">AI-Powered Content</h3>
+                <h3 className="text-xl font-semibold mb-3">AI-Powered Writing</h3>
                 <p className="text-muted-foreground leading-relaxed">
-                  Our AI analyzes your experience and suggests optimized content that passes ATS systems with ease.
+                  Our AI analyzes your experience and generates compelling, ATS-optimized content tailored to your target role.
                 </p>
               </div>
 
-              <div className="bg-card p-10 hover:bg-muted/50 transition-colors">
-                <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center mb-6">
-                  <FileText className="w-6 h-6 text-accent" />
+              {/* Feature 2 */}
+              <div className="bg-card border border-border rounded-xl p-8 hover:shadow-lg hover:border-primary/30 transition-all">
+                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
+                  <FileText className="w-6 h-6 text-primary" />
                 </div>
-                <h3 className="text-xl font-medium mb-3">Professional Templates</h3>
+                <h3 className="text-xl font-semibold mb-3">Professional Templates</h3>
                 <p className="text-muted-foreground leading-relaxed">
-                  Choose from beautifully designed templates crafted by industry experts to make you stand out.
+                  Choose from expertly designed templates that are proven to catch recruiters attention.
                 </p>
               </div>
 
-              <div className="bg-card p-10 hover:bg-muted/50 transition-colors">
-                <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center mb-6">
-                  <Star className="w-6 h-6 text-accent" />
+              {/* Feature 3 */}
+              <div className="bg-card border border-border rounded-xl p-8 hover:shadow-lg hover:border-primary/30 transition-all">
+                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
+                  <Shield className="w-6 h-6 text-primary" />
                 </div>
-                <h3 className="text-xl font-medium mb-3">Instant Download</h3>
+                <h3 className="text-xl font-semibold mb-3">ATS-Optimized</h3>
                 <p className="text-muted-foreground leading-relaxed">
-                  Download your resume in multiple formats and start applying to your dream jobs immediately.
+                  Every resume is optimized to pass Applicant Tracking Systems used by Fortune 500 companies.
                 </p>
+              </div>
+
+              {/* Feature 4 */}
+              <div className="bg-card border border-border rounded-xl p-8 hover:shadow-lg hover:border-primary/30 transition-all">
+                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
+                  <Users className="w-6 h-6 text-primary" />
+                </div>
+                <h3 className="text-xl font-semibold mb-3">Expert Guidance</h3>
+                <p className="text-muted-foreground leading-relaxed">
+                  Get real-time suggestions and tips from career experts as you build your resume.
+                </p>
+              </div>
+
+              {/* Feature 5 */}
+              <div className="bg-card border border-border rounded-xl p-8 hover:shadow-lg hover:border-primary/30 transition-all">
+                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
+                  <Award className="w-6 h-6 text-primary" />
+                </div>
+                <h3 className="text-xl font-semibold mb-3">Multiple Formats</h3>
+                <p className="text-muted-foreground leading-relaxed">
+                  Download your resume in PDF, Word, or plain text format ready for any application.
+                </p>
+              </div>
+
+              {/* Feature 6 - CTA Card */}
+              <div className="bg-primary rounded-xl p-8 text-primary-foreground flex flex-col justify-between">
+                <div>
+                  <h3 className="text-xl font-semibold mb-3">Ready to Get Started?</h3>
+                  <p className="text-primary-foreground/80 leading-relaxed mb-6">
+                    Join thousands of professionals who have landed their dream jobs.
+                  </p>
+                </div>
+                <Button asChild variant="secondary" className="w-full">
+                  <Link href="/resumes" className="flex items-center justify-center gap-2">
+                    Create Your Resume
+                    <ChevronRight className="w-4 h-4" />
+                  </Link>
+                </Button>
               </div>
             </div>
           </div>
         </section>
 
         {/* Testimonials Section */}
-        <section id="testimonials" className="py-32 bg-muted/30">
+        <section id="testimonials" className="py-20">
           <div className="container mx-auto px-4 md:px-8 lg:px-12 max-w-7xl">
             <div className="text-center mb-16">
-              <span className="text-sm uppercase tracking-widest text-accent font-medium mb-4 block">Testimonials</span>
-              <h2 className="font-display text-4xl md:text-5xl font-medium">
-                Trusted by professionals
+              <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
+                Testimonials
+              </span>
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">
+                What Our Users Say
               </h2>
+              <p className="text-lg text-muted-foreground">
+                Real stories from professionals who landed their dream jobs
+              </p>
             </div>
 
             <TestimonialsCarousel />
@@ -186,15 +236,17 @@ export default function Home() {
         </section>
 
         {/* Pricing Section */}
-        <section id="pricing" className="py-32">
+        <section id="pricing" className="py-20 bg-muted/30">
           <div className="container mx-auto px-4 md:px-8 lg:px-12 max-w-7xl">
             <div className="text-center mb-16">
-              <span className="text-sm uppercase tracking-widest text-accent font-medium mb-4 block">Pricing</span>
-              <h2 className="font-display text-4xl md:text-5xl font-medium mb-4">
-                Simple, transparent pricing
+              <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
+                Pricing
+              </span>
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">
+                Simple, Transparent Pricing
               </h2>
               <p className="text-lg text-muted-foreground">
-                Start free, upgrade when you need more features
+                Start free, upgrade when you need more
               </p>
             </div>
 
@@ -202,62 +254,74 @@ export default function Home() {
               {/* Free Plan */}
               <div className="bg-card border border-border rounded-2xl p-8 flex flex-col">
                 <div className="mb-8">
-                  <h3 className="text-lg font-medium mb-2">Free</h3>
+                  <h3 className="text-lg font-semibold mb-2">Free</h3>
                   <div className="flex items-baseline gap-1">
-                    <span className="text-4xl font-display font-medium">$0</span>
+                    <span className="text-4xl font-bold">$0</span>
                     <span className="text-muted-foreground">/month</span>
                   </div>
-                  <p className="text-sm text-muted-foreground mt-2">Perfect to get started</p>
+                  <p className="text-sm text-muted-foreground mt-2">Perfect for getting started</p>
                 </div>
                 <ul className="space-y-4 mb-8 flex-grow">
-                  <li className="flex items-center gap-3">
-                    <Check className="w-5 h-5 text-accent" />
-                    <span>Up to 3 Resumes</span>
+                  <li className="flex items-start gap-3">
+                    <Check className="w-5 h-5 text-primary mt-0.5 shrink-0" />
+                    <span>Up to 3 resumes</span>
                   </li>
-                  <li className="flex items-center gap-3">
-                    <Check className="w-5 h-5 text-accent" />
+                  <li className="flex items-start gap-3">
+                    <Check className="w-5 h-5 text-primary mt-0.5 shrink-0" />
                     <span>Basic AI suggestions</span>
                   </li>
-                  <li className="flex items-center gap-3">
-                    <Check className="w-5 h-5 text-accent" />
+                  <li className="flex items-start gap-3">
+                    <Check className="w-5 h-5 text-primary mt-0.5 shrink-0" />
                     <span>PDF download</span>
                   </li>
+                  <li className="flex items-start gap-3">
+                    <Check className="w-5 h-5 text-primary mt-0.5 shrink-0" />
+                    <span>Standard templates</span>
+                  </li>
                 </ul>
-                <Button asChild variant="outline" className="w-full rounded-full py-6">
+                <Button asChild variant="outline" className="w-full h-12">
                   <Link href="/resumes">Get Started</Link>
                 </Button>
               </div>
 
               {/* Premium Plan */}
-              <div className="bg-foreground text-background rounded-2xl p-8 flex flex-col relative">
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                  <span className="bg-accent text-accent-foreground text-xs font-medium px-3 py-1 rounded-full">
+              <div className="bg-card border-2 border-primary rounded-2xl p-8 flex flex-col relative shadow-lg">
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2">
+                  <span className="bg-primary text-primary-foreground text-sm font-medium px-4 py-1.5 rounded-full">
                     Most Popular
                   </span>
                 </div>
                 <div className="mb-8">
-                  <h3 className="text-lg font-medium mb-2">Premium</h3>
+                  <h3 className="text-lg font-semibold mb-2">Premium</h3>
                   <div className="flex items-baseline gap-1">
-                    <span className="text-4xl font-display font-medium">$0</span>
-                    <span className="text-background/60">/month</span>
+                    <span className="text-4xl font-bold">$0</span>
+                    <span className="text-muted-foreground">/month</span>
                   </div>
-                  <p className="text-sm text-background/60 mt-2">Limited time offer</p>
+                  <p className="text-sm text-muted-foreground mt-2">Limited time offer</p>
                 </div>
                 <ul className="space-y-4 mb-8 flex-grow">
-                  <li className="flex items-center gap-3">
-                    <Check className="w-5 h-5 text-accent" />
-                    <span>Up to 6 Resumes</span>
+                  <li className="flex items-start gap-3">
+                    <Check className="w-5 h-5 text-primary mt-0.5 shrink-0" />
+                    <span>Up to 6 resumes</span>
                   </li>
-                  <li className="flex items-center gap-3">
-                    <Check className="w-5 h-5 text-accent" />
+                  <li className="flex items-start gap-3">
+                    <Check className="w-5 h-5 text-primary mt-0.5 shrink-0" />
                     <span>Advanced AI optimization</span>
                   </li>
-                  <li className="flex items-center gap-3">
-                    <Check className="w-5 h-5 text-accent" />
+                  <li className="flex items-start gap-3">
+                    <Check className="w-5 h-5 text-primary mt-0.5 shrink-0" />
                     <span>All export formats</span>
                   </li>
+                  <li className="flex items-start gap-3">
+                    <Check className="w-5 h-5 text-primary mt-0.5 shrink-0" />
+                    <span>Premium templates</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <Check className="w-5 h-5 text-primary mt-0.5 shrink-0" />
+                    <span>Cover letter builder</span>
+                  </li>
                 </ul>
-                <Button asChild className="w-full rounded-full py-6 bg-background text-foreground hover:bg-background/90">
+                <Button asChild className="w-full h-12 bg-primary hover:bg-primary/90">
                   <Link href="/upgrade">Upgrade Now</Link>
                 </Button>
               </div>
@@ -265,28 +329,32 @@ export default function Home() {
               {/* Premium Plus Plan */}
               <div className="bg-card border border-border rounded-2xl p-8 flex flex-col">
                 <div className="mb-8">
-                  <h3 className="text-lg font-medium mb-2">Premium Plus</h3>
+                  <h3 className="text-lg font-semibold mb-2">Premium Plus</h3>
                   <div className="flex items-baseline gap-1">
-                    <span className="text-4xl font-display font-medium">$0</span>
+                    <span className="text-4xl font-bold">$0</span>
                     <span className="text-muted-foreground">/month</span>
                   </div>
                   <p className="text-sm text-muted-foreground mt-2">Limited time offer</p>
                 </div>
                 <ul className="space-y-4 mb-8 flex-grow">
-                  <li className="flex items-center gap-3">
-                    <Check className="w-5 h-5 text-accent" />
+                  <li className="flex items-start gap-3">
+                    <Check className="w-5 h-5 text-primary mt-0.5 shrink-0" />
                     <span>Everything in Premium</span>
                   </li>
-                  <li className="flex items-center gap-3">
-                    <Check className="w-5 h-5 text-accent" />
-                    <span>Unlimited Resumes</span>
+                  <li className="flex items-start gap-3">
+                    <Check className="w-5 h-5 text-primary mt-0.5 shrink-0" />
+                    <span>Unlimited resumes</span>
                   </li>
-                  <li className="flex items-center gap-3">
-                    <Check className="w-5 h-5 text-accent" />
+                  <li className="flex items-start gap-3">
+                    <Check className="w-5 h-5 text-primary mt-0.5 shrink-0" />
                     <span>Priority support</span>
                   </li>
+                  <li className="flex items-start gap-3">
+                    <Check className="w-5 h-5 text-primary mt-0.5 shrink-0" />
+                    <span>Custom branding</span>
+                  </li>
                 </ul>
-                <Button asChild variant="outline" className="w-full rounded-full py-6">
+                <Button asChild variant="outline" className="w-full h-12">
                   <Link href="/upgrade-plus">Get Premium Plus</Link>
                 </Button>
               </div>
@@ -295,45 +363,66 @@ export default function Home() {
         </section>
 
         {/* CTA Section */}
-        <section className="py-32 border-t border-border">
-          <div className="container mx-auto px-4 md:px-8 lg:px-12 max-w-4xl text-center">
-            <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-medium leading-tight mb-8">
-              Ready to transform
-              <br />
-              <span className="italic">your career?</span>
-            </h2>
-            <p className="text-xl text-muted-foreground mb-12 max-w-2xl mx-auto">
-              Join thousands of professionals who have already elevated their job search with AICVBuilder.
-            </p>
-            <Button asChild size="lg" className="bg-foreground hover:bg-foreground/90 text-background px-10 py-7 text-lg rounded-full">
-              <Link href="/resumes" className="flex items-center gap-3">
-                Start Building Now
-                <ArrowRight className="w-5 h-5" />
-              </Link>
-            </Button>
+        <section className="py-20">
+          <div className="container mx-auto px-4 md:px-8 lg:px-12 max-w-4xl">
+            <div className="bg-primary rounded-3xl p-12 md:p-16 text-center text-primary-foreground">
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">
+                Ready to Land Your Dream Job?
+              </h2>
+              <p className="text-lg text-primary-foreground/80 mb-8 max-w-xl mx-auto">
+                Join thousands of professionals who have transformed their careers with AICVBuilder.
+              </p>
+              <Button asChild size="lg" variant="secondary" className="h-12 px-8 text-base">
+                <Link href="/resumes" className="flex items-center gap-2">
+                  Start Building for Free
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </Button>
+            </div>
           </div>
         </section>
 
         {/* Footer */}
         <footer className="py-12 border-t border-border">
           <div className="container mx-auto px-4 md:px-8 lg:px-12 max-w-7xl">
-            <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-              <div className="flex items-center gap-3">
-                <Image
-                  src={logo || "/placeholder.svg"}
-                  alt="AICVBuilder"
-                  width={32}
-                  height={32}
-                />
-                <span className="font-medium">AICVBuilder</span>
+            <div className="grid md:grid-cols-4 gap-8 mb-12">
+              <div className="md:col-span-2">
+                <Link href="/" className="flex items-center gap-3 mb-4">
+                  <Image
+                    src={logo}
+                    alt="AICVBuilder"
+                    width={32}
+                    height={32}
+                  />
+                  <span className="font-semibold text-lg">AICVBuilder</span>
+                </Link>
+                <p className="text-muted-foreground max-w-sm">
+                  Build professional, ATS-optimized resumes with the power of AI. Your next career move starts here.
+                </p>
               </div>
-              <div className="flex items-center gap-8 text-sm text-muted-foreground">
-                <Link href="/tos" className="hover:text-foreground transition-colors">Terms of Service</Link>
-                <Link href="#" className="hover:text-foreground transition-colors">Privacy</Link>
-                <Link href="#" className="hover:text-foreground transition-colors">Contact</Link>
+              <div>
+                <h4 className="font-semibold mb-4">Product</h4>
+                <ul className="space-y-2 text-muted-foreground">
+                  <li><Link href="#features" className="hover:text-foreground transition-colors">Features</Link></li>
+                  <li><Link href="#pricing" className="hover:text-foreground transition-colors">Pricing</Link></li>
+                  <li><Link href="#testimonials" className="hover:text-foreground transition-colors">Testimonials</Link></li>
+                </ul>
               </div>
-              <div className="text-sm text-muted-foreground">
-                &copy; {new Date().getFullYear()} AICVBuilder. All rights reserved.
+              <div>
+                <h4 className="font-semibold mb-4">Legal</h4>
+                <ul className="space-y-2 text-muted-foreground">
+                  <li><Link href="/tos" className="hover:text-foreground transition-colors">Terms of Service</Link></li>
+                  <li><Link href="#" className="hover:text-foreground transition-colors">Privacy Policy</Link></li>
+                  <li><Link href="#" className="hover:text-foreground transition-colors">Contact</Link></li>
+                </ul>
+              </div>
+            </div>
+            <div className="pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
+              <div>&copy; {new Date().getFullYear()} AICVBuilder. All rights reserved.</div>
+              <div className="flex items-center gap-6">
+                <Link href="#" className="hover:text-foreground transition-colors">Twitter</Link>
+                <Link href="#" className="hover:text-foreground transition-colors">LinkedIn</Link>
+                <Link href="#" className="hover:text-foreground transition-colors">GitHub</Link>
               </div>
             </div>
           </div>

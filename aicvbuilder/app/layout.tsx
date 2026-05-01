@@ -1,12 +1,7 @@
 import type { Metadata } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
-import "./globals.css";
-import { ClerkProvider } from "@clerk/nextjs";
-import { ThemeProvider } from "next-themes"
-import { Toaster } from "@/components/ui/toaster";
+import { Inter } from "next/font/google";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
-const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair" })
 
 export const metadata: Metadata = {
   title: {
@@ -25,7 +20,7 @@ export default function RootLayout({
   return (
     <ClerkProvider>
       <html lang="en" suppressHydrationWarning className="bg-background">
-        <body className={`${inter.variable} ${playfair.variable} font-sans`}>
+        <body className={`${inter.variable} font-sans`}>
           <ThemeProvider
             attribute="class"
             defaultTheme="system"
